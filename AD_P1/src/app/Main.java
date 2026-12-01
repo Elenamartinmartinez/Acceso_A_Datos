@@ -3,6 +3,7 @@ package app;
 import persistencia.Almacenamiento;
 import persistencia.bd.ConexionBD;
 import persistencia.bd.CrearBBDD;
+import persistencia.bd.InsertsBBDDJava;
 import persistencia.json.AlmacenamientoEnJSON;
 import persistencia.json.MigraCSVToJSON;
 import servicio.Gasolinera;
@@ -23,7 +24,8 @@ public class Main {
             System.out.println("¡Se ha podido conectar a la base de datos!");
             System.out.println("Info de la base de datos: "+conexion.getMetaData().getDatabaseProductName()+" "+conexion.getMetaData().getDatabaseProductVersion());
               }
-          CrearBBDD.crear();
+          CrearBBDD.crear(); //Primero se crea la BBDD (y la conexión a la tabla)
+          InsertsBBDDJava.cargar(); //Se realizan los inserts una vez creadas las tablas
 
 
           Path destino = MigraCSVToJSON.ejecutarMig(Path.of("datos-practica2"), sc);

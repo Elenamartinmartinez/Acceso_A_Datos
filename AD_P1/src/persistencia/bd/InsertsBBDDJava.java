@@ -16,6 +16,13 @@ public class InsertsBBDDJava {
     public static void cargar() throws SQLException{
         //Conectamos a la base de datos
         try (Connection conexion = ConexionBD.obtener()) {
+
+            //Primero comprobamos si los datos/id de los inserts han sido ya insertados o no, para no repetir los id (porque no se puede)
+            if (datos(conexion)) {
+                System.out.println("Ya existen los datos iniciales.");
+                return;
+            }
+
             //En caso de que la base de datos de clientes ya tenga los datos iniciales de los clientes y pagos ya creados
             if (datos(conexion)) {
                 System.out.println("Ya existen los datos iniciales en las bases de datos");
@@ -63,7 +70,9 @@ public class InsertsBBDDJava {
     //Insertar los datos en la tabla de pagos de repostaje
     private static void insertarPagos(Connection conexion) throws SQLException{
         //Para añadir la información
-        String sql = "INSERT INTO main.pagos_repostaje (id, cliente_id, fecha, importe, litros, combustible) VALUES (?,?,?,?,?,?)";
+        String sql = "INSERT INTO main.pagos_repostaje "
+                + "(id, cliente_id, fecha, importe, litros, combustible) "
+                + "VALUES (?,?,?,?,?,?)";
 
         try (PreparedStatement sentencia = conexion.prepareStatement(sql)) {
             for (int i = 1; i <= MAX_Pagos; i++) {//Añade pagos hasta llegar al límite
